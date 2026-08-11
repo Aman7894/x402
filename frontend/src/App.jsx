@@ -133,7 +133,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#EAEFF5] text-[#3A4258] font-sans selection:bg-[#5B7FDE] selection:text-white">
+    <div className="min-h-screen flex flex-col bg-[#F4F5F3] text-[#171916] font-sans selection:bg-[#DCE6E1] selection:text-[#1F5C4F]">
       {/* Header */}
       <Navbar isConnected={isConnected} onRefresh={fetchAllData} />
 
@@ -159,8 +159,8 @@ export default function App() {
       </main>
 
       {/* Footer */}
-      <footer className="py-5 text-center text-xs text-[#8890A6] font-mono border-t border-[#C8D1DC]/40 bg-[#F3F6FA]/50">
-        Agent Spend Policy Guard • x402 Protocol Interceptor • Light Claymorphic Security Engine
+      <footer className="py-4 text-center text-xs text-[#6B7066] font-mono border-t border-[#E0E2DD] bg-[#FFFFFF]">
+        Agent Spend Policy Guard • x402 Protocol Interceptor • Ledger Console Design System
       </footer>
     </div>
   );

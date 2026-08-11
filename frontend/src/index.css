@@ -1,204 +1,215 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap');
 @import "tailwindcss";
+
+@theme {
+  --color-page: #F4F5F3;
+  --color-surface: #FFFFFF;
+  --color-hairline: #E0E2DD;
+  --color-ink: #171916;
+  --color-ink-muted: #6B7066;
+  --color-accent-primary: #1F5C4F;
+  --color-accent-muted: #DCE6E1;
+  --color-status-approved: #2E7D4F;
+  --color-status-blocked: #B3402E;
+  --color-status-flagged: #A87A1F;
+
+  --font-display: 'Fraunces', serif;
+  --font-sans: 'IBM Plex Sans', sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+}
 
 @layer base {
   body {
-    background-color: #EAEFF5;
-    color: #3A4258;
-    font-family: 'Inter', sans-serif;
+    background-color: #F4F5F3;
+    color: #171916;
+    font-family: 'IBM Plex Sans', sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     min-height: 100vh;
   }
 
   h1, h2, h3, h4, h5, h6 {
-    font-family: 'Poppins', sans-serif;
+    font-family: 'Fraunces', serif;
+    letter-spacing: -0.01em;
   }
 
-  .font-mono {
-    font-family: 'JetBrains Mono', monospace;
+  code, pre, .font-mono, .tabular-nums {
+    font-family: 'IBM Plex Mono', monospace;
+    font-variant-numeric: tabular-nums;
   }
 }
 
+/* Global Tabular Nums requirement for financial data */
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
 
-/* Light Claymorphism Utility Classes */
+/* Ledger Console Structural Utilities */
 
-/* 1. Cards / Panels (24px radius) */
-.clay-panel {
-  background-color: #F3F6FA;
-  box-shadow: 8px 8px 16px rgba(163, 177, 198, 0.5), -8px -8px 16px rgba(255, 255, 255, 0.8);
-  border-radius: 24px;
-}
-
-.clay-panel-subtle {
-  background-color: #EAEFF5;
-  box-shadow: inset 4px 4px 8px rgba(163, 177, 198, 0.4), inset -4px -4px 8px rgba(255, 255, 255, 0.7);
-  border-radius: 20px;
-}
-
-/* 2. Inset / Pressed elements (20px radius) */
-.clay-inset {
-  background-color: #EAEFF5;
-  box-shadow: inset 6px 6px 12px rgba(163, 177, 198, 0.5), inset -6px -6px 12px rgba(255, 255, 255, 0.8);
-  border-radius: 20px;
-}
-
-/* 3. Inputs & Selects (20px radius) */
-.clay-input {
-  background-color: #EAEFF5;
-  box-shadow: inset 5px 5px 10px rgba(163, 177, 198, 0.5), inset -5px -5px 10px rgba(255, 255, 255, 0.8);
-  border-radius: 20px;
-  color: #3A4258;
-  font-family: 'Inter', sans-serif;
-  transition: all 0.2s ease;
-}
-
-.clay-input:focus {
-  outline: none;
-  box-shadow: inset 6px 6px 12px rgba(163, 177, 198, 0.6), inset -6px -6px 12px rgba(255, 255, 255, 0.9), 0 0 0 3px rgba(91, 127, 222, 0.35);
-}
-
-/* 4. Buttons (16px radius) */
-.clay-btn {
-  background-color: #F3F6FA;
-  box-shadow: 6px 6px 12px rgba(163, 177, 198, 0.5), -6px -6px 12px rgba(255, 255, 255, 0.8);
-  border-radius: 16px;
-  color: #3A4258;
-  font-family: 'Poppins', sans-serif;
-  font-weight: 600;
-  transition: all 0.2s ease-in-out;
-  cursor: pointer;
-}
-
-.clay-btn:hover {
-  transform: translateY(-1px);
-  box-shadow: 8px 8px 16px rgba(163, 177, 198, 0.6), -8px -8px 16px rgba(255, 255, 255, 0.9);
-}
-
-.clay-btn:active {
-  transform: translateY(1px);
-  box-shadow: inset 4px 4px 8px rgba(163, 177, 198, 0.6), inset -4px -4px 8px rgba(255, 255, 255, 0.9);
-}
-
-/* Primary Accent Clay Button (#5B7FDE) */
-.clay-btn-primary {
-  background-color: #5B7FDE;
-  box-shadow: 6px 6px 14px rgba(91, 127, 222, 0.45), -6px -6px 12px rgba(255, 255, 255, 0.8);
-  border-radius: 16px;
-  color: #FFFFFF;
-  font-family: 'Poppins', sans-serif;
-  font-weight: 600;
-  transition: all 0.2s ease-in-out;
-  cursor: pointer;
-}
-
-.clay-btn-primary:hover {
-  transform: translateY(-1px);
-  background-color: #4C70D0;
-  box-shadow: 8px 8px 18px rgba(91, 127, 222, 0.55), -8px -8px 14px rgba(255, 255, 255, 0.9);
-}
-
-.clay-btn-primary:active {
-  transform: translateY(1px);
-  box-shadow: inset 4px 4px 8px rgba(40, 60, 140, 0.5), inset -4px -4px 8px rgba(255, 255, 255, 0.3);
-}
-
-/* Secondary Accent Clay Button (#8B7FE8) */
-.clay-btn-secondary {
-  background-color: #8B7FE8;
-  box-shadow: 6px 6px 14px rgba(139, 127, 232, 0.45), -6px -6px 12px rgba(255, 255, 255, 0.8);
-  border-radius: 16px;
-  color: #FFFFFF;
-  font-family: 'Poppins', sans-serif;
-  font-weight: 600;
-  transition: all 0.2s ease-in-out;
-  cursor: pointer;
-}
-
-.clay-btn-secondary:hover {
-  transform: translateY(-1px);
-  background-color: #7B6FE0;
-  box-shadow: 8px 8px 18px rgba(139, 127, 232, 0.55), -8px -8px 14px rgba(255, 255, 255, 0.9);
-}
-
-.clay-btn-secondary:active {
-  transform: translateY(1px);
-  box-shadow: inset 4px 4px 8px rgba(60, 50, 150, 0.5), inset -4px -4px 8px rgba(255, 255, 255, 0.3);
-}
-
-/* 5. Badges & Status Chips (12px radius) */
-.clay-badge {
-  border-radius: 12px;
-  font-family: 'Inter', sans-serif;
-  font-weight: 600;
-  box-shadow: 3px 3px 6px rgba(163, 177, 198, 0.35), -3px -3px 6px rgba(255, 255, 255, 0.7);
-}
-
-/* High Contrast Status Colors */
-.status-approved {
-  background-color: #E8FAF0;
-  color: #1E6B38;
-  box-shadow: 2px 2px 5px rgba(127, 217, 154, 0.4), -2px -2px 5px rgba(255, 255, 255, 0.8);
-}
-
-.status-blocked {
-  background-color: #FDEBEA;
-  color: #9C271D;
-  box-shadow: 2px 2px 5px rgba(243, 137, 127, 0.4), -2px -2px 5px rgba(255, 255, 255, 0.8);
-}
-
-.status-flagged {
-  background-color: #FCF3E2;
-  color: #8C5B0D;
-  box-shadow: 2px 2px 5px rgba(245, 197, 107, 0.4), -2px -2px 5px rgba(255, 255, 255, 0.8);
-}
-
-.status-accent {
-  background-color: #EEF2FD;
-  color: #3B5CBD;
-  box-shadow: 2px 2px 5px rgba(91, 127, 222, 0.3), -2px -2px 5px rgba(255, 255, 255, 0.8);
-}
-
-.status-muted {
-  background-color: #EAEFF5;
-  color: #5A6278;
-  box-shadow: 2px 2px 5px rgba(163, 177, 198, 0.3), -2px -2px 5px rgba(255, 255, 255, 0.8);
-}
-
-/* 6. Flatter Live Transaction Feed Row (Constraint #2) */
-.feed-row {
-  background-color: #F8FAFC;
-  border-radius: 16px;
-  box-shadow: 2px 2px 5px rgba(163, 177, 198, 0.25), -2px -2px 5px rgba(255, 255, 255, 0.7);
-  transition: all 0.15s ease;
-}
-
-.feed-row:hover {
+/* 1. Cards / Panels (Flat White Surface, 1px Hairline Border, 6px Radius, No Heavy Shadows) */
+.console-card {
   background-color: #FFFFFF;
-  box-shadow: 4px 4px 10px rgba(163, 177, 198, 0.4), -4px -4px 10px rgba(255, 255, 255, 0.9);
+  border: 1px solid #E0E2DD;
+  border-radius: 6px;
+  box-shadow: none;
+}
+
+.console-card-subtle {
+  background-color: #F8F9F7;
+  border: 1px solid #E0E2DD;
+  border-radius: 6px;
+}
+
+/* 2. Elevated Modal Surface (Minimal subtle 1px 2px shadow allowed) */
+.console-modal {
+  background-color: #FFFFFF;
+  border: 1px solid #E0E2DD;
+  border-radius: 6px;
+  box-shadow: 0 1px 3px rgba(20, 22, 26, 0.08), 0 4px 12px rgba(20, 22, 26, 0.04);
+}
+
+/* 3. Inputs & Form Controls (6px radius, hairline border, accent focus ring) */
+.console-input {
+  background-color: #FFFFFF;
+  border: 1px solid #E0E2DD;
+  border-radius: 6px;
+  color: #171916;
+  font-family: 'IBM Plex Sans', sans-serif;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.console-input:focus {
+  outline: none;
+  border-color: #1F5C4F;
+  box-shadow: 0 0 0 2px rgba(31, 92, 79, 0.2);
+}
+
+/* 4. Buttons (6px radius, 1F5C4F accent primary / DCE6E1 muted active) */
+.console-btn {
+  background-color: #FFFFFF;
+  border: 1px solid #E0E2DD;
+  border-radius: 6px;
+  color: #171916;
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-weight: 500;
+  transition: all 0.15s ease;
+  cursor: pointer;
+}
+
+.console-btn:hover {
+  background-color: #F4F5F3;
+  border-color: #C5C9C0;
+}
+
+.console-btn:active, .console-btn:focus-visible {
+  background-color: #DCE6E1;
+  border-color: #1F5C4F;
+  outline: none;
+}
+
+.console-btn-primary {
+  background-color: #1F5C4F;
+  border: 1px solid #1F5C4F;
+  border-radius: 6px;
+  color: #FFFFFF;
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-weight: 600;
+  transition: all 0.15s ease;
+  cursor: pointer;
+}
+
+.console-btn-primary:hover {
+  background-color: #184A3F;
+  border-color: #184A3F;
+}
+
+.console-btn-primary:active, .console-btn-primary:focus-visible {
+  background-color: #123931;
+  box-shadow: 0 0 0 2px rgba(31, 92, 79, 0.4);
+  outline: none;
+}
+
+/* 5. Status Badges & Pills (Restrained 4px radius) */
+.console-chip {
+  border-radius: 4px;
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-weight: 600;
+  font-size: 11px;
+}
+
+.chip-approved {
+  background-color: #F0F7F2;
+  color: #2E7D4F;
+  border: 1px solid #BEE3CB;
+}
+
+.chip-blocked {
+  background-color: #FAF0EE;
+  color: #B3402E;
+  border: 1px solid #F4C7C1;
+}
+
+.chip-flagged {
+  background-color: #FAF5EB;
+  color: #A87A1F;
+  border: 1px solid #F3E2C4;
+}
+
+.chip-muted {
+  background-color: #F4F5F3;
+  color: #6B7066;
+  border: 1px solid #E0E2DD;
+}
+
+.chip-accent {
+  background-color: #DCE6E1;
+  color: #1F5C4F;
+  border: 1px solid #B0C7BD;
+}
+
+/* 6. Feed Row (Tabular, Flat, 2px Left Border-Stripe, Constraint #3) */
+.console-feed-row {
+  background-color: #FFFFFF;
+  border: 1px solid #E0E2DD;
+  border-radius: 4px;
+  transition: background-color 0.15s ease;
+}
+
+.console-feed-row:hover {
+  background-color: #F8F9F7;
+}
+
+.stripe-approved {
+  border-left: 3px solid #2E7D4F !important;
+}
+
+.stripe-blocked {
+  border-left: 3px solid #B3402E !important;
+}
+
+.stripe-flagged {
+  border-left: 3px solid #A87A1F !important;
 }
 
 /* Custom Scrollbar */
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 5px;
+  height: 5px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #EAEFF5;
+  background: #F4F5F3;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #C3CFDE;
-  border-radius: 9999px;
+  background: #C5C9C0;
+  border-radius: 3px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #A3B1C6;
+  background: #A0A59A;
 }
+
 
 
 
