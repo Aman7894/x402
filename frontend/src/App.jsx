@@ -7,6 +7,8 @@ import PolicyEditor from './components/PolicyEditor';
 import DemoRunnerCard from './components/DemoRunnerCard';
 import RiskAnalytics from './components/RiskAnalytics';
 
+const API_BASE = import.meta.env.VITE_API_URL || '';
+
 export default function App() {
   const [transactions, setTransactions] = useState([]);
   const [policies, setPolicies] = useState([]);
@@ -20,14 +22,14 @@ export default function App() {
   const fetchAllData = async () => {
     try {
       // 1. Transactions
-      const txRes = await fetch('/transactions?limit=50');
+      const txRes = await fetch(`${API_BASE}/transactions?limit=50`);
       if (txRes.ok) {
         const txData = await txRes.json();
         setTransactions(txData.items || []);
       }
 
       // 2. Policies
-      const polRes = await fetch('/policies');
+      const polRes = await fetch(`${API_BASE}/policies`);
       if (polRes.ok) {
         const polData = await polRes.json();
         setPolicies(polData || []);
@@ -35,7 +37,7 @@ export default function App() {
         // 3. Budgets per policy
         const budgetMap = {};
         for (const p of polData) {
-          const bRes = await fetch(`/budget/${p.agent_id}`);
+          const bRes = await fetch(`${API_BASE}/budget/${p.agent_id}`);
           if (bRes.ok) {
             budgetMap[p.agent_id] = await bRes.json();
           }
@@ -51,11 +53,15 @@ export default function App() {
     fetchAllData();
 
     // WebSocket setup
-    const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
-    const host = window.location.host;
-    const wsUrl = `${protocol}//${host}/ws/live`;
+    let wsUrl = import.meta.env.VITE_WS_URL;
+    if (!wsUrl) {
+      const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
+      const host = window.location.host;
+      wsUrl = `${protocol}//${host}/ws/live`;
+    }
 
     const ws = new WebSocket(wsUrl);
+
     wsRef.current = ws;
 
     ws.onopen = () => {
@@ -71,7 +77,7 @@ export default function App() {
           setTransactions(prev => [message.data, ...prev]);
           // Refresh budget for agent
           if (message.data.agent_id) {
-            fetch(`/budget/${message.data.agent_id}`)
+            fetch(`${API_BASE}/budget/${message.data.agent_id}`)
               .then(res => res.json())
               .then(bData => {
                 setBudgets(prev => ({ ...prev, [message.data.agent_id]: bData }));
@@ -107,7 +113,7 @@ export default function App() {
   const handleRunDemo = async () => {
     setDemoLogs([]);
     try {
-      const res = await fetch('/demo/run', { method: 'POST' });
+      const res = await fetch(`${API_BASE}/demo/run`, { method: 'POST' });
       const data = await res.json();
       console.log('Demo triggered:', data);
     } catch (err) {
@@ -117,7 +123,7 @@ export default function App() {
 
   const handleSavePolicy = async (agentId, updatedPolicy) => {
     try {
-      const res = await fetch(`/policies/${agentId}`, {
+      const res = await fetch(`${API_BASE}/policies/${agentId}`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(updatedPolicy)

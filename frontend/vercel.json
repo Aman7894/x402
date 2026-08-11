@@ -1,0 +1,12 @@
+{
+  "rewrites": [
+    { "source": "/transactions/(.*)", "destination": "https://YOUR-RENDER-BACKEND-URL.onrender.com/transactions/$1" },
+    { "source": "/transactions", "destination": "https://YOUR-RENDER-BACKEND-URL.onrender.com/transactions" },
+    { "source": "/policies/(.*)", "destination": "https://YOUR-RENDER-BACKEND-URL.onrender.com/policies/$1" },
+    { "source": "/policies", "destination": "https://YOUR-RENDER-BACKEND-URL.onrender.com/policies" },
+    { "source": "/budget/(.*)", "destination": "https://YOUR-RENDER-BACKEND-URL.onrender.com/budget/$1" },
+    { "source": "/demo/(.*)", "destination": "https://YOUR-RENDER-BACKEND-URL.onrender.com/demo/$1" },
+    { "source": "/ws/(.*)", "destination": "https://YOUR-RENDER-BACKEND-URL.onrender.com/ws/$1" },
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
+}
